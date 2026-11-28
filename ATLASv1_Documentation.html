@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ATLASv1: Assistive Wearable Navigation System — Complete Technical Documentation</title>
+<style>
+  @page {
+    size: letter;
+    margin: 14mm 15mm 14mm 15mm;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1e293b;
+    line-height: 1.5;
+    font-size: 9.5pt;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Header banner */
+  .doc-header {
+    border-bottom: 2.5px solid #2563eb;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+
+  h1.title {
+    font-size: 21pt;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 4px 0;
+    letter-spacing: -0.5px;
+  }
+
+  .subtitle {
+    font-size: 10.5pt;
+    color: #475569;
+    margin: 0 0 10px 0;
+    font-weight: 400;
+  }
+
+  .badges {
+    margin-bottom: 8px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    font-size: 7.5pt;
+    font-weight: 700;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-right: 5px;
+  }
+  .badge-red { background: #fee2e2; color: #991b1b; }
+  .badge-blue { background: #dbeafe; color: #1e40af; }
+  .badge-orange { background: #ffedd5; color: #9a3412; }
+  .badge-green { background: #dcfce7; color: #166534; }
+  .badge-purple { background: #f3e8ff; color: #6b21a8; }
+
+  /* Headings */
+  h2 {
+    font-size: 12.5pt;
+    font-weight: 700;
+    color: #0f172a;
+    border-bottom: 1.5px solid #e2e8f0;
+    padding-bottom: 4px;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    page-break-after: avoid;
+  }
+
+  h3 {
+    font-size: 10.5pt;
+    font-weight: 600;
+    color: #1e293b;
+    margin-top: 12px;
+    margin-bottom: 4px;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 8px 0;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px 0;
+    font-size: 8.8pt;
+    page-break-inside: avoid;
+  }
+
+  th, td {
+    padding: 5px 8px;
+    text-align: left;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+
+  th {
+    background-color: #f1f5f9;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  tr:nth-child(even) td {
+    background-color: #f8fafc;
+  }
+
+  /* Code blocks */
+  pre {
+    background-color: #0f172a;
+    color: #f8fafc;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 7.8pt;
+    line-height: 1.4;
+    padding: 9px 11px;
+    border-radius: 6px;
+    margin: 6px 0 12px 0;
+    overflow-x: auto;
+    page-break-inside: avoid;
+    white-space: pre;
+  }
+
+  code {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    background-color: #f1f5f9;
+    color: #0f172a;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 8.3pt;
+  }
+
+  pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+  }
+
+  /* Callout boxes */
+  .callout {
+    background-color: #f0fdf4;
+    border-left: 4px solid #16a34a;
+    padding: 8px 12px;
+    border-radius: 0 6px 6px 0;
+    margin: 8px 0 12px 0;
+    font-size: 8.8pt;
+    page-break-inside: avoid;
+  }
+
+  .callout-blue {
+    background-color: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 8px 12px;
+    border-radius: 0 6px 6px 0;
+    margin: 8px 0 12px 0;
+    font-size: 8.8pt;
+    page-break-inside: avoid;
+  }
+
+  ul, ol {
+    margin: 0 0 8px 0;
+    padding-left: 18px;
+  }
+
+  li {
+    margin-bottom: 3px;
+  }
+
+  .formula-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-align: center;
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 10pt;
+    margin: 8px 0;
+    page-break-inside: avoid;
+  }
+
+  .diagram-box {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px;
+    margin: 10px 0 14px 0;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .footer-note {
+    font-size: 8pt;
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 6px;
+    margin-top: 18px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+  <div class="badges">
+    <span class="badge badge-red">Raspberry Pi 5</span>
+    <span class="badge badge-blue">YOLOv8n ONNX</span>
+    <span class="badge badge-orange">Dual VL53L5CX (128 Zones)</span>
+    <span class="badge badge-purple">Piper Offline Neural TTS</span>
+    <span class="badge badge-green">Bluetooth Earbuds + PWM Buzzer</span>
+  </div>
+  <h1 class="title">ATLASv1: Assistive Wearable Navigation System</h1>
+  <div class="subtitle">Complete Hardware Architecture, Software Pipeline, Alert Tiers &amp; Engineering Reference</div>
+</div>
+
+<p>
+  <strong>ATLASv1</strong> (<em>Assistive Technology for Locational Awareness &amp; Spatial Navigation</em>) is a real-time, 100% offline edge-AI wearable navigation assistant built for Blind and Low-Vision (BLV) users. Running natively on the <strong>Raspberry Pi 5</strong>, it fuses 128-zone <strong>Time-of-Flight (ToF) laser depth matrices</strong> with <strong>YOLOv8 computer vision</strong> to identify obstacles, measure metric distances in centimeters, evaluate ground hazards, and deliver natural human voice guidance via Bluetooth earbuds alongside a distance-modulated PWM haptic buzzer.
+</p>
+
+<h2>1. Core System Capabilities</h2>
+<ul>
+  <li><strong>100% Offline Human Neural Voice (Piper TTS):</strong> Uses on-device ONNX neural synthesis (<code>en_US-lessac-medium</code>) for natural, human-sounding speech in ~50&ndash;70 ms with zero internet dependency, backed by an MD5 WAV audio cache (0.06 ms repeat playback).</li>
+  <li><strong>Zero-Backlog Real-Time Audio Arbitration:</strong> Replaces FIFO buffering with a single-slot mailbox and urgent subprocess preemption (<code>&lt; 40 cm</code>), ensuring spoken guidance always reflects the live scene rather than stale detections.</li>
+  <li><strong>Dual Multizone ToF Depth Array (8&times;16 = 128 zones):</strong> Two STMicroelectronics VL53L5CX sensors on independent I2C buses provide a stitched <strong>90&deg; horizontal Field of View (FoV)</strong> at 15 Hz up to 4 meters.</li>
+  <li><strong>Zero-Lag CSI Ribbon Camera (<code>Picamera2</code>):</strong> Hardware ISP (PiSP) preview stream captures natural <code>RGB888</code> frames at 640&times;480 @ 30 FPS with no color-channel distortion.</li>
+  <li><strong>Tiered Proximity Feedback (&le; 1.5 m):</strong> Completely silent beyond 1.5 m to prevent audio fatigue; progressively escalates voice urgency and GPIO 13 PWM buzzer cadence across four close-range distance tiers.</li>
+</ul>
+
+<h2>2. Main Pipeline Flowchart</h2>
+<p>The pipeline runs decoupled asynchronous threads for camera capture, ToF ranging, YOLO inference, PWM buzzing, and neural speech synthesis, coordinated by the 100+ FPS master loop in <code>main.py</code>:</p>
+
+<div class="diagram-box">
+  <svg viewBox="0 0 760 430" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      </marker>
+      <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+      </marker>
+      <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+      </marker>
+      <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+      </marker>
+    </defs>
+
+    <!-- Sensor Hardware Layer -->
+    <rect x="20" y="15" width="210" height="58" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="125" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">CSI Camera (OV5647)</text>
+    <text x="125" y="51" text-anchor="middle" font-size="8.5" fill="#334155">camera.py (Picamera2 Preview)</text>
+    <text x="125" y="64" text-anchor="middle" font-size="8" fill="#475569">640&times;480 RGB888 @ 30 FPS</text>
+
+    <rect x="530" y="15" width="210" height="58" rx="7" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="635" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9a3412">Dual VL53L5CX ToF</text>
+    <text x="635" y="51" text-anchor="middle" font-size="8.5" fill="#334155">tof_sensor.py (Bus 1 &amp; Bus 3)</text>
+    <text x="635" y="64" text-anchor="middle" font-size="8" fill="#475569">Independent Double-Buffer 8&times;16 (15 Hz)</text>
+
+    <!-- YOLO Thread -->
+    <rect x="20" y="102" width="210" height="54" rx="7" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="125" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">YOLO Object Detector</text>
+    <text x="125" y="136" text-anchor="middle" font-size="8.5" fill="#334155">detector.py (Async Thread)</text>
+    <text x="125" y="149" text-anchor="middle" font-size="8" fill="#475569">yolov8n.onnx (640&times;640 OpenCV DNN)</text>
+
+    <!-- Spatial Fusion -->
+    <rect x="255" y="102" width="250" height="68" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="380" y="123" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">Spatial Fusion Engine (main.py + fusion.py)</text>
+    <text x="380" y="139" text-anchor="middle" font-size="8.5" fill="#334155">Parallax-Aware 2D-to-3D Projection (18 cm Baseline)</text>
+    <text x="380" y="153" text-anchor="middle" font-size="8.5" fill="#334155">Extracts Metric Distance (cm) &amp; Bearing (L / C / R)</text>
+    <text x="380" y="165" text-anchor="middle" font-size="8" fill="#166534">Non-blocking Reads (~100 FPS Loop)</text>
+
+    <!-- Arrows from Sensors to Detector & Fusion -->
+    <line x1="125" y1="73" x2="125" y2="100" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+    <line x1="230" y1="129" x2="253" y2="129" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <path d="M 635 73 L 635 129 L 507 129" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <path d="M 230 44 L 380 44 L 380 100" fill="none" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow-blue)"/>
+
+    <!-- Branching from Fusion -->
+    <!-- Left Branch: Caption & Speaker -->
+    <rect x="20" y="210" width="235" height="68" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="137" y="229" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Tier &amp; Cadence Gate (caption.py)</text>
+    <text x="137" y="244" text-anchor="middle" font-size="8.5" fill="#dc2626" font-weight="600">&gt; 1.5 m (150 cm) &rarr; SILENT (Ignored)</text>
+    <text x="137" y="257" text-anchor="middle" font-size="8" fill="#334155">&le; 1.5 m &rarr; Escalation, Approach (&ge;15cm),</text>
+    <text x="137" y="269" text-anchor="middle" font-size="8" fill="#334155">&amp; Cooldown Checks (3.0s / 2.0s / 1.5s / 0.8s)</text>
+
+    <rect x="20" y="302" width="235" height="58" rx="7" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+    <text x="137" y="321" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6b21a8">Zero-Backlog Speaker (speaker.py)</text>
+    <text x="137" y="335" text-anchor="middle" font-size="8.2" fill="#334155">Single-Slot Mailbox + Urgent Preemption (&lt;40cm)</text>
+    <text x="137" y="348" text-anchor="middle" font-size="8.2" fill="#334155">Piper Offline Neural TTS (~50ms) + MD5 Cache</text>
+
+    <rect x="20" y="382" width="235" height="36" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="137" y="399" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">Bluetooth Earbuds (BlueZ / PipeWire)</text>
+    <text x="137" y="411" text-anchor="middle" font-size="8" fill="#1e3a8a">SoX Mono (remix 1 1) &bull; Soft Volume (vol 0.15)</text>
+
+    <!-- Center Branch: HUD -->
+    <rect x="280" y="210" width="200" height="68" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+    <text x="380" y="230" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Real-Time HUD (render_hud)</text>
+    <text x="380" y="245" text-anchor="middle" font-size="8.2" fill="#334155">RGB Video + Color Boxes (Red/Yel/Grn)</text>
+    <text x="380" y="258" text-anchor="middle" font-size="8.2" fill="#334155">Top-Right Dual ToF 90&deg; JET Heatmap</text>
+    <text x="380" y="270" text-anchor="middle" font-size="8.2" fill="#334155">Bottom FPS, Min Clear &amp; Hazard Banner</text>
+
+    <!-- Right Branch: Buzzer -->
+    <rect x="505" y="210" width="235" height="68" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="622" y="229" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Proximity Buzzer (buzzer.py)</text>
+    <text x="622" y="244" text-anchor="middle" font-size="8.2" fill="#334155">&gt; 1.0 m: Silent &bull; 1.0&ndash;0.7 m: 1.5 Hz (550 Hz)</text>
+    <text x="622" y="257" text-anchor="middle" font-size="8.2" fill="#334155">0.7&ndash;0.4 m: 3.5 Hz (850 Hz) &bull; &lt;0.4 m: 7 Hz+</text>
+    <text x="622" y="269" text-anchor="middle" font-size="8" fill="#7f1d1d">20 ms Sliced Sleep for Instant Adaptation</text>
+
+    <rect x="505" y="302" width="235" height="36" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="622" y="319" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">GPIO 13 Hardware PWM Buzzer</text>
+    <text x="622" y="331" text-anchor="middle" font-size="8" fill="#7f1d1d">Physical Pin 33 + GND (90% Duty Cycle)</text>
+
+    <!-- Branch Arrows -->
+    <path d="M 300 170 L 300 190 L 137 190 L 137 208" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <line x1="380" y1="170" x2="380" y2="208" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <path d="M 460 170 L 460 190 L 622 190 L 622 208" fill="none" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+
+    <line x1="137" y1="278" x2="137" y2="300" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <line x1="137" y1="360" x2="137" y2="380" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+    <line x1="622" y1="278" x2="622" y2="300" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  </svg>
+</div>
+
+<h2>3. Hardware Specifications &amp; GPIO Pinout</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>Bus / Interface</th>
+      <th>Raspberry Pi 5 Pin Connection</th>
+      <th>Operational Role</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Raspberry Pi 5</strong></td>
+      <td>Core Edge SBC</td>
+      <td>8 GB RAM, Broadcom BCM2712 Quad-Core Cortex-A76</td>
+      <td>Central compute running Debian Bookworm 64-bit</td>
+    </tr>
+    <tr>
+      <td><strong>CSI Camera (OV5647)</strong></td>
+      <td>15-pin FPC Ribbon</td>
+      <td><code>CAM/DISP 0</code> or <code>CAM/DISP 1</code></td>
+      <td>640&times;480 @ 30 FPS native <code>RGB888</code> via PiSP Hardware ISP</td>
+    </tr>
+    <tr>
+      <td><strong>Left ToF (VL53L5CX)</strong></td>
+      <td>Hardware I2C (Bus 1)</td>
+      <td><strong>SDA: GPIO 2 (Pin 3), SCL: GPIO 3 (Pin 5)</strong> @ 400 kHz</td>
+      <td>Left 45&deg; FoV (Columns 0&ndash;7), address <code>0x29</code>, 15 Hz</td>
+    </tr>
+    <tr>
+      <td><strong>Right ToF (VL53L5CX)</strong></td>
+      <td>Software I2C (Bus 3)</td>
+      <td><strong>SDA: GPIO 23 (Pin 16), SCL: GPIO 24 (Pin 18)</strong></td>
+      <td>Right 45&deg; FoV (Columns 8&ndash;15), address <code>0x29</code>, 15 Hz</td>
+    </tr>
+    <tr>
+      <td><strong>Bluetooth Earbuds</strong></td>
+      <td>Bluetooth 5.0 (A2DP/HFP)</td>
+      <td>Paired via BlueZ / PipeWire default sink</td>
+      <td>Mono human voice guidance (<code>vol 0.15</code>) + mic support</td>
+    </tr>
+    <tr>
+      <td><strong>Proximity Buzzer</strong></td>
+      <td>Hardware PWM</td>
+      <td><strong>GPIO 13 (Physical Pin 33)</strong> + GND</td>
+      <td>Distance-scaled proximity pulse (550&ndash;1500 Hz)</td>
+    </tr>
+    <tr>
+      <td><strong>I2S DACs (Legacy/Opt.)</strong></td>
+      <td>Hardware I2S (PCM)</td>
+      <td><strong>BCLK: GPIO 18, LRCLK: GPIO 19, DIN: GPIO 21</strong></td>
+      <td>Dual MAX98357A amps (SD_MODE: 100k&Omega; to GND/VDD)</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h2>4. Tiered Proximity Alert System</h2>
+<p>
+  To prevent audio fatigue and continuous chatter, ATLASv1 enforces strict distance thresholds. Anything beyond <strong>1.5 meters</strong> is completely silent. Closer obstacles trigger progressive voice and haptic alerts:
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Distance Tier</th>
+      <th>Voice Announcement (<code>caption.py</code>)</th>
+      <th>Cooldown</th>
+      <th>PWM Buzzer (<code>buzzer.py</code>)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>&gt; 1.5 m (&gt; 150 cm)</strong></td>
+      <td><strong>SILENT</strong> (Completely ignored)</td>
+      <td>&mdash;</td>
+      <td><strong>SILENT</strong> (Off)</td>
+    </tr>
+    <tr>
+      <td><strong>1.5 m &ndash; 1.0 m</strong><br>(100&ndash;150 cm)</td>
+      <td>Object &amp; distance report<br><em>e.g. "Person, 1.3 meters ahead"</em></td>
+      <td>3.0 s</td>
+      <td><strong>SILENT</strong> (Off)</td>
+    </tr>
+    <tr>
+      <td><strong>1.0 m &ndash; 0.7 m</strong><br>(70&ndash;100 cm)</td>
+      <td>Object &amp; distance report<br><em>e.g. "Person, 85 centimeters ahead"</em></td>
+      <td>2.0 s</td>
+      <td><strong>Slow low-frequency beep</strong><br>550 Hz, 60 ms on / 600 ms off (~1.5 Hz)</td>
+    </tr>
+    <tr>
+      <td><strong>0.7 m &ndash; 0.4 m</strong><br>(40&ndash;70 cm)</td>
+      <td>Caution close warning<br><em>e.g. "Caution, person close, 55 centimeters ahead"</em></td>
+      <td>1.5 s</td>
+      <td><strong>Faster medium beep</strong><br>850 Hz, 60 ms on / 220 ms off (~3.5 Hz)</td>
+    </tr>
+    <tr>
+      <td><strong>0.4 m &ndash; 0.2 m</strong><br>(20&ndash;40 cm)</td>
+      <td><strong>Urgent alert (Preempts active speech)</strong><br><em>e.g. "Caution! Person very close, 30 centimeters ahead"</em></td>
+      <td>0.8 s</td>
+      <td><strong>Rapid urgent beep</strong><br>1200 Hz, 50 ms on / 90 ms off (~7 Hz)</td>
+    </tr>
+    <tr>
+      <td><strong>&lt; 0.2 m (&lt; 20 cm)</strong></td>
+      <td><strong>Urgent alert (Preempts active speech)</strong></td>
+      <td>0.8 s</td>
+      <td><strong>Continuous urgent tone</strong> (1500 Hz)</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout-blue">
+  <strong>Smart Cadence Logic:</strong> Voice alerts trigger <strong>immediately</strong> on initial entry within 1.5 m, when escalating into a closer tier, or when an obstacle closes distance by &ge; 15 cm. Repeated announcements are suppressed if the obstacle is stationary or moving away, and floor-hazard voice alerts are disabled by default (<code>ENABLE_FLOOR_HAZARD_VOICE = False</code>) so desktop/table testing never produces false step warnings.
+</div>
+
+<h2>5. Software Architecture &amp; Key Engineering Optimizations</h2>
+
+<h3>5.1 <code>speaker.py</code> &mdash; Offline Piper Neural TTS &amp; Zero-Backlog Audio</h3>
+<ul>
+  <li><strong>Piper TTS (Primary):</strong> Runs <code>en_US-lessac-medium.onnx</code> locally on the Pi 5 CPU via ONNX Runtime, synthesizing natural human speech in <strong>50&ndash;70 ms</strong> with zero internet connectivity (replacing Microsoft <code>edge-tts</code>, which introduced 1.7&ndash;2.5 s cloud WebSocket latency).</li>
+  <li><strong>MD5 Disk Audio Cache (<code>ATLASv1/audio_cache/</code>):</strong> Every synthesized WAV phrase is cached by MD5 hash; repeat detections play in <strong>0.06 ms</strong>.</li>
+  <li><strong>Single-Slot Mailbox (Zero Queue Lag):</strong> Replaced the old 4-item FIFO queue (which caused alerts to speak "2 commands later") with a single-slot mailbox. Any stale pending message is immediately overwritten by the newest detection.</li>
+  <li><strong>Urgent Preemption:</strong> Critical <code>&lt; 40 cm</code> alerts call <code>proc.terminate()</code> on any in-progress casual audio so the warning plays instantaneously.</li>
+  <li><strong>Bluetooth Mono &amp; Volume Control:</strong> Uses SoX <code>play</code> with <code>remix 1 1</code> (equal mono in both earbuds) and digital scaling <code>vol 0.15</code>, bypassing BlueZ/PipeWire absolute volume locks.</li>
+  <li><strong>Automatic Fallbacks:</strong> Piper TTS (offline human) &rarr; Edge-TTS (cloud) &rarr; <code>espeak-ng</code> (offline robotic).</li>
+</ul>
+
+<h3>5.2 <code>camera.py</code> &mdash; Zero-Lag CSI Capture &amp; Natural Colors</h3>
+<ul>
+  <li>Configures <code>Picamera2</code> using <code>create_preview_configuration(main={"size": (640, 480), "format": "RGB888"})</code> to eliminate deep ISP buffer queues.</li>
+  <li>Stores the native <code>RGB888</code> array directly from the OV5647 sensor without applying <code>cv2.cvtColor(..., COLOR_RGB2BGR)</code>, preserving true natural skin and object colors.</li>
+</ul>
+
+<h3>5.3 <code>tof_sensor.py</code> &amp; <code>fusion.py</code> &mdash; Independent Double-Buffering &amp; Geometry</h3>
+<ul>
+  <li><strong>Independent Sensor Buffers:</strong> Stores <code>_latest_left</code> (Bus 1) and <code>_latest_right</code> (Bus 3) separately; the 8&times;16 matrix updates immediately whenever <em>either</em> sensor finishes ranging, preventing dual-sensor synchronization freezes.</li>
+  <li><strong>Parallax-Aware 2D-to-3D Projection:</strong> Accounts for the <strong>18 cm physical baseline</strong> between the left and right ToF modules, mapping camera pixel columns to physical X coordinates at the object's estimated depth.</li>
+</ul>
+
+<div class="formula-box">
+  <strong>Ground Elevation Hazard Formula:</strong>&nbsp;&nbsp;
+  <em>d</em><sub>expected</sub> = <em>h</em> / sin(&theta;<sub>tilt</sub> + &theta;<sub>elevation</sub>)
+  &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+  <em>h</em> = 120 cm, &theta;<sub>tilt</sub> = 10&deg;, Hazard Threshold &ge; 6 cm
+</div>
+
+<h3>5.4 <code>detector.py</code> &amp; <code>buzzer.py</code></h3>
+<ul>
+  <li><strong><code>detector.py</code>:</strong> Decoupled background thread running <code>yolov8n.onnx</code> (640&times;640, OpenCV DNN CPU, confidence &ge; 0.50, NMS IoU 0.45) across 23 BLV-relevant navigation classes.</li>
+  <li><strong><code>buzzer.py</code>:</strong> Background GPIO 13 PWM thread using <strong>20 ms sliced sleeps</strong> during off-times, breaking out early whenever distance changes so beep cadence adapts instantaneously.</li>
+</ul>
+
+<h2>6. Deployment, Configuration &amp; Diagnostics</h2>
+
+<h3>A. Raspberry Pi 5 Firmware (<code>/boot/firmware/config.txt</code>)</h3>
+<pre>dtparam=i2c_arm=on
+dtparam=i2c_arm_baudrate=400000
+dtoverlay=i2c-gpio,bus=3,i2c_gpio_sda=23,i2c_gpio_scl=24
+camera_auto_detect=1</pre>
+
+<h3>B. Environment Setup &amp; Dependencies</h3>
+<pre>sudo apt update
+sudo apt install -y python3-opencv python3-pip sox libsox-fmt-all espeak-ng alsa-utils i2c-tools
+python3 -m venv ~/ATLASv1/myenv --system-site-packages
+source ~/ATLASv1/myenv/bin/activate
+pip install numpy smbus2 vl53l5cx_ctypes picamera2 piper-tts</pre>
+
+<h3>C. Syncing from Mac &amp; Launching</h3>
+<pre># On Mac:
+rsync -avz --exclude '__pycache__' --exclude '*.pt' /Users/maankumawat15/Desktop/ProjYXM/ATLASv1/ atlas1234@10.1.17.144:~/ATLASv1/
+
+# On Raspberry Pi:
+cd ~/ATLASv1 &amp;&amp; source myenv/bin/activate &amp;&amp; python3 main.py</pre>
+
+<h3>D. Diagnostic &amp; Calibration Utilities</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Script</th>
+      <th>Purpose</th>
+      <th>Command</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>test_bluetooth_audio.py</code></td>
+      <td>Tests Piper/Edge/eSpeak mono playback &amp; 4s earbud mic capture</td>
+      <td><code>python3 test_bluetooth_audio.py</code></td>
+    </tr>
+    <tr>
+      <td><code>test_camera_preview.py</code></td>
+      <td>Verifies 640&times;480 CSI ribbon camera live preview</td>
+      <td><code>python3 test_camera_preview.py</code></td>
+    </tr>
+    <tr>
+      <td><code>test_tof_live.py</code></td>
+      <td>Monitors live Left (Bus 1) &amp; Right (Bus 3) ToF depths in terminal</td>
+      <td><code>python3 test_tof_live.py</code></td>
+    </tr>
+    <tr>
+      <td><code>test_single_tof_diag.py</code></td>
+      <td>Step-by-step VL53L5CX I2C handshake &amp; firmware diagnostic</td>
+      <td><code>python3 test_single_tof_diag.py</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="footer-note">
+  ATLASv1 Assistive Wearable Navigation System &bull; Complete Technical Reference &bull; November 2026
+</div>
+
+</body>
+</html>

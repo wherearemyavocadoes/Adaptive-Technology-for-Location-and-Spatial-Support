@@ -1,0 +1,90 @@
+<svg viewBox="0 0 780 450" width="780" height="450" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect width="780" height="450" rx="10" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="390" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">ATLASv1 Real-Time Edge-AI Navigation Pipeline</text>
+
+  <!-- Sensor Hardware Layer -->
+  <rect x="25" y="42" width="215" height="60" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="132" y="63" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">CSI Camera (OV5647)</text>
+  <text x="132" y="79" text-anchor="middle" font-size="9" fill="#334155">camera.py (Picamera2 Preview)</text>
+  <text x="132" y="93" text-anchor="middle" font-size="8.5" fill="#475569">640x480 RGB888 @ 30 FPS</text>
+
+  <rect x="540" y="42" width="215" height="60" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="647" y="63" text-anchor="middle" font-size="11" font-weight="700" fill="#9a3412">Dual VL53L5CX ToF</text>
+  <text x="647" y="79" text-anchor="middle" font-size="9" fill="#334155">tof_sensor.py (Bus 1 &amp; Bus 3)</text>
+  <text x="647" y="93" text-anchor="middle" font-size="8.5" fill="#475569">Independent Double-Buffer 8x16 (15 Hz)</text>
+
+  <!-- YOLO Thread -->
+  <rect x="25" y="130" width="215" height="58" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="132" y="151" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">YOLO Object Detector</text>
+  <text x="132" y="166" text-anchor="middle" font-size="9" fill="#334155">detector.py (Async Thread)</text>
+  <text x="132" y="180" text-anchor="middle" font-size="8.5" fill="#475569">yolov8n.onnx (640x640 OpenCV DNN)</text>
+
+  <!-- Spatial Fusion -->
+  <rect x="265" y="128" width="250" height="70" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="390" y="149" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Spatial Fusion (main.py + fusion.py)</text>
+  <text x="390" y="165" text-anchor="middle" font-size="9" fill="#334155">Parallax-Aware 2D-to-3D Projection (18 cm)</text>
+  <text x="390" y="179" text-anchor="middle" font-size="9" fill="#334155">Metric Distance (cm) &amp; Bearing (L / C / R)</text>
+  <text x="390" y="192" text-anchor="middle" font-size="8.5" fill="#166534">Non-blocking Reads (~100 FPS Loop)</text>
+
+  <!-- Arrows from Sensors to Detector & Fusion -->
+  <line x1="132" y1="102" x2="132" y2="128" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="240" y1="160" x2="263" y2="160" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 647 102 L 647 160 L 517 160" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 240 72 L 390 72 L 390 126" fill="none" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow-blue)"/>
+
+  <!-- Left Branch: Caption & Speaker -->
+  <rect x="25" y="236" width="235" height="68" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="142" y="255" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Tier &amp; Cadence Gate (caption.py)</text>
+  <text x="142" y="270" text-anchor="middle" font-size="9" fill="#dc2626" font-weight="600">&gt; 1.5 m (150 cm) -> SILENT (Ignored)</text>
+  <text x="142" y="284" text-anchor="middle" font-size="8.5" fill="#334155">&lt;= 1.5 m -> Escalation, Approach (&gt;=15 cm),</text>
+  <text x="142" y="297" text-anchor="middle" font-size="8.5" fill="#334155">&amp; Cooldowns (3.0s / 2.0s / 1.5s / 0.8s)</text>
+
+  <rect x="25" y="326" width="235" height="58" rx="8" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="142" y="345" text-anchor="middle" font-size="11" font-weight="700" fill="#6b21a8">Zero-Backlog Speaker (speaker.py)</text>
+  <text x="142" y="360" text-anchor="middle" font-size="8.5" fill="#334155">Single-Slot Mailbox + Urgent Preemption (&lt;40 cm)</text>
+  <text x="142" y="373" text-anchor="middle" font-size="8.5" fill="#334155">Piper Offline Neural TTS (~50 ms) + MD5 Cache</text>
+
+  <rect x="25" y="404" width="235" height="36" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="142" y="420" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">Bluetooth Earbuds (BlueZ / PipeWire)</text>
+  <text x="142" y="433" text-anchor="middle" font-size="8.5" fill="#1e3a8a">SoX Mono (remix 1 1) | Soft Volume (vol 0.15)</text>
+
+  <!-- Center Branch: HUD -->
+  <rect x="290" y="236" width="200" height="68" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="390" y="256" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Real-Time HUD (render_hud)</text>
+  <text x="390" y="271" text-anchor="middle" font-size="8.5" fill="#334155">RGB Video + Color Boxes (Red/Yel/Grn)</text>
+  <text x="390" y="284" text-anchor="middle" font-size="8.5" fill="#334155">Top-Right Dual ToF 90 deg JET Heatmap</text>
+  <text x="390" y="297" text-anchor="middle" font-size="8.5" fill="#334155">Bottom FPS, Min Clear &amp; Hazard Banner</text>
+
+  <!-- Right Branch: Buzzer -->
+  <rect x="520" y="236" width="235" height="68" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="637" y="255" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">Proximity Buzzer (buzzer.py)</text>
+  <text x="637" y="270" text-anchor="middle" font-size="8.5" fill="#334155">&gt; 1.0 m: Silent | 1.0-0.7 m: 1.5 Hz (550 Hz)</text>
+  <text x="637" y="283" text-anchor="middle" font-size="8.5" fill="#334155">0.7-0.4 m: 3.5 Hz (850 Hz) | &lt;0.4 m: 7 Hz+</text>
+  <text x="637" y="296" text-anchor="middle" font-size="8.5" fill="#7f1d1d">20 ms Sliced Sleep for Instant Adaptation</text>
+
+  <rect x="520" y="326" width="235" height="36" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="637" y="343" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">GPIO 13 Hardware PWM Buzzer</text>
+  <text x="637" y="355" text-anchor="middle" font-size="8.5" fill="#7f1d1d">Physical Pin 33 + GND (90% Duty Cycle)</text>
+
+  <!-- Branch Arrows -->
+  <path d="M 310 198 L 310 216 L 142 216 L 142 234" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="390" y1="198" x2="390" y2="234" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 470 198 L 470 216 L 637 216 L 637 234" fill="none" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+
+  <line x1="142" y1="304" x2="142" y2="324" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="142" y1="384" x2="142" y2="402" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="637" y1="304" x2="637" y2="324" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+</svg>

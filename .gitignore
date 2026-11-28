@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+myenv/
+venv/
+env/
+
+# Environment & Secrets
+.env
+*.key
+*.pem
+
+# Runtime Audio Cache
+ATLASv1/audio_cache/
+audio_cache/
+
+# PyTorch weights (ONNX models are used in production)
+*.pt
